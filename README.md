@@ -1,8 +1,8 @@
 # Cockpit
 
-**Persönliche KI-Assistentin für den Alltag: Mails, Dokumente, Verträge, Termine und Listen. Selbst gehostet, iPhone-first.**
+**Persönliche KI-Assistent:in für den Alltag: Mails, Dokumente, Verträge, Termine und Listen. Selbst gehostet, iPhone-first.**
 
-Cockpit ist eine Web-App (PWA), die auf einem eigenen Server zu Hause läuft. Im Mittelpunkt steht die Assistentin „Frieda“. Mit ihr spricht man per Text oder Sprachnachricht, und sie erledigt Aufgaben über klar definierte Werkzeuge: Termine anlegen, Mails zusammenfassen, Dokumente ablegen, Vertragsfristen berechnen, Einkauf planen.
+Cockpit ist eine Web-App (PWA), die auf einem eigenen Server zu Hause läuft. Im Mittelpunkt steht die Assistent:in „Frieda“. Mit ihr spricht man per Text oder Sprachnachricht, und sie erledigt Aufgaben über klar definierte Werkzeuge: Termine anlegen, Mails zusammenfassen, Dokumente ablegen, Vertragsfristen berechnen, Einkauf planen.
 
 > Entwickelt als Einzelperson mit KI-gestützter Entwicklung (Claude Code). Architektur, Sicherheitskonzept und Produktentscheidungen stammen von mir. Den Code habe ich mit der KI zusammen geschrieben, geprüft und getestet.
 
@@ -23,7 +23,7 @@ Cockpit ist eine Web-App (PWA), die auf einem eigenen Server zu Hause läuft. Im
 
 ## Sicherheit und Datenschutz bei KI
 
-Das war mir beim Bau am wichtigsten. Eine Assistentin, die Mails und Verträge liest, darf nicht manipulierbar sein und keine Daten verstreuen.
+Das war mir beim Bau am wichtigsten. Eine Assistent:in, die Mails und Verträge liest, darf nicht manipulierbar sein und keine Daten verstreuen.
 
 - **Freigabe-Stufen pro Aktion:** Lesen ist frei, interne Änderungen laufen sofort, Löschen und Aktionen nach außen brauchen eine Bestätigung. Geld bewegen ist gesperrt. Nicht registrierte Werkzeuge werden abgelehnt.
 - **Schutz vor Prompt-Injection:** Mails, Dokumente und Webseiten gelten als fremder Text. Hat Frieda in einem Gespräch eine Mail gelesen, brauchen heikle Aktionen für den Rest des Gesprächs eine Freigabe. So kann eine präparierte Mail keine Regeln ändern oder Entwürfe verschicken lassen.
