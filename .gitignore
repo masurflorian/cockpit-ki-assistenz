@@ -1,0 +1,32 @@
+# Abhängigkeiten & Builds
+node_modules/
+dist/
+build/
+.vite/
+coverage/
+.venv/
+__pycache__/
+*.pyc
+
+# Secrets — nie ins Repo
+.env
+.env.*
+!.env.example
+
+# Live-/Personendaten — nie ins Repo
+data/
+*.sqlite
+*.sqlite3
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Lokal / maschinenspezifisch
+.claude/settings.local.json
+.DS_Store
+*.log
+data.alt-*/
+
+# Übergabepakete (Zips) für andere Geräte
+pakete/

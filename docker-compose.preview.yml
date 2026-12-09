@@ -1,0 +1,18 @@
+# Vorschau des neuen Cockpit auf einer KOPIE der Daten (Etappe 12). Läuft neben der echten App, ändert nichts an ihr.
+# Starten/Stoppen über deploy/scripts/08-vorschau.sh (kopiert die Daten, startet, räumt auf).
+# Aus in der Vorschau: Pushes, Google, Mail-/Nachrichten-Abruf, Mistral (COCKPIT_PREVIEW=1).
+# Ohne Ollama und Spracherkennung: Suche nur nach Stichworten, keine Sprachnachrichten.
+name: cockpit-vorschau
+services:
+  app:
+    build: .
+    env_file: ${COCKPIT_ENV_FILE:-.env}
+    environment:
+      NODE_ENV: production
+      COCKPIT_PREVIEW: "1"
+      OLLAMA_URL: http://127.0.0.1:1
+      STT_URL: ""
+    ports:
+      - "127.0.0.1:${COCKPIT_PREVIEW_PORT:-3001}:3000"
+    volumes:
+      - ${COCKPIT_PREVIEW_DATA:-./data-vorschau}:/data

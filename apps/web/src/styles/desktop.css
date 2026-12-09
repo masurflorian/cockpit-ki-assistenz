@@ -1,0 +1,208 @@
+/*
+ * Desktop ab 1000 px nach „Prototyp · Desktop“ (design/nachtglas/prototyp/quelle/desktop.css):
+ * Seitenleiste 240 | Inhalt | Chat 380. Bausteine wie am iPhone; Detailtiefe bewusst gering (DESIGN.md).
+ */
+.app.desk {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr) 380px;
+}
+.desk .glow {
+  width: 620px;
+  height: 620px;
+  border-radius: 310px;
+  filter: blur(120px);
+  top: -240px;
+  left: 420px;
+  right: auto;
+}
+.side {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 24px 16px;
+  border-right: 1px solid var(--line);
+  min-height: 0;
+}
+.side-me {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 10px;
+  border-radius: 16px;
+  color: var(--ink);
+  text-decoration: none;
+  margin-bottom: 14px;
+}
+.side-me:hover {
+  background: var(--fill-3);
+}
+.side-me .av {
+  width: 40px;
+  height: 40px;
+  border-radius: 20px;
+  font-size: calc(17px * var(--text-scale));
+}
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 0 12px;
+  border-radius: 16px;
+  color: var(--ink-2);
+  font-size: calc(15px * var(--text-scale));
+  font-weight: 700;
+  text-decoration: none;
+  position: relative;
+}
+.nav:hover {
+  background: var(--fill-2);
+  color: var(--ink);
+}
+.nav svg {
+  width: 24px;
+  height: 24px;
+  flex: none;
+}
+.nav.cur {
+  background: var(--accent-tint-4);
+  color: var(--accent);
+}
+.nav.cur svg {
+  filter: var(--accent-glow);
+}
+.nb {
+  margin-left: auto;
+  min-width: 22px;
+  height: 22px;
+  border-radius: 11px;
+  background: var(--danger);
+  color: #ffffff;
+  font-size: calc(12px * var(--text-scale));
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 6px;
+  box-sizing: border-box;
+}
+.side .search {
+  margin-top: auto;
+}
+.desk .scr {
+  padding: 28px 36px 40px;
+  gap: 18px;
+}
+.desk .topbar .title {
+  text-align: left;
+  font-size: calc(30px * var(--text-scale));
+}
+/* „Ich“ und Suche stehen in der Seitenleiste */
+.desk .topbar a.mebtn[href="/ich"],
+.desk .topbar a.mebtn[href="/suche"] {
+  display: none;
+}
+/* Chat als feste Spalte rechts */
+.sheet.sheet-desk {
+  position: relative;
+  inset: auto;
+  top: auto;
+  z-index: 1;
+  border-radius: 0;
+  border-top: 0;
+  border-left: 1px solid var(--line);
+  background: var(--surface-chat-desk);
+  min-height: 0;
+}
+.sheet-desk .shead {
+  padding: 20px 18px 14px;
+}
+.sheet-desk .latest {
+  bottom: 96px;
+}
+.desk .menu,
+.desk .toast,
+.desk .ctx,
+.desk .attach-menu,
+.desk .dups {
+  left: 260px;
+  right: auto;
+  width: 360px;
+}
+.desk .menu.inchat {
+  left: auto;
+  right: 12px;
+  bottom: 96px;
+}
+
+/* Kalender: Monatsraster mit Terminnamen in den Zellen (Prototyp · Desktop) */
+.desk .mg {
+  gap: 4px;
+}
+.cell {
+  min-height: 92px;
+  min-width: 0;
+  border-radius: 14px;
+  border: 0;
+  background: var(--fill-2);
+  color: var(--ink);
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: left;
+  cursor: pointer;
+  box-sizing: border-box;
+  font: inherit;
+}
+.cell:hover {
+  background: var(--fill-4);
+}
+.cell.empty {
+  visibility: hidden;
+}
+.cell.sel {
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+.dn {
+  font-size: calc(14px * var(--text-scale));
+  font-weight: 700;
+}
+.cell.today .dn {
+  background: var(--ink);
+  color: var(--bg);
+  border-radius: 12px;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ev {
+  font-size: calc(12px * var(--text-scale));
+  line-height: 1.3;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: var(--accent-tint-4);
+  color: var(--accent);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ev.dl {
+  background: var(--warn-tint);
+  color: var(--warn-ink);
+}
+.desk .menu.docadd {
+  left: auto;
+}
+.desk .letterwrap .form {
+  position: sticky;
+  top: 0;
+}
+.desk .fgrid {
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+}

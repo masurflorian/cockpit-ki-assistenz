@@ -1,0 +1,175 @@
+/*
+ * Cockpit · Design-Tokens „Nachtglas mit Dock“
+ * Abgeleitet aus dem klickbaren Prototyp (Claude Design, Leinwand „Cockpit neu“,
+ * Artboards „Prototyp · klickbar“ und „Prototyp · Desktop“), Stand 2026-11-18.
+ * Werte 1:1 aus dem Prototyp-CSS übernommen. Nur dunkel, kein Hellmodus.
+ */
+
+:root {
+  color-scheme: dark;
+  /* Schriftgröße pro Gerät (Ich › Anzeige): alle Schriftgrößen rechnen mit diesem Faktor */
+  --text-scale: 1;
+
+  /* ── Flächen ─────────────────────────────────────────── */
+  --bg: #101216; /* App-Hintergrund */
+  --bg-glow: #3a2c14; /* warmer Lichtfleck oben rechts, blur 90 */
+  --surface-sheet: #171a1f; /* Chat-Sheet */
+  --surface-bsheet: #1b1e24; /* Bottom-Sheet (Auswahl, Formulare) */
+  --surface-chat-desk: #14171c; /* Chat-Spalte am Desktop */
+  --surface-pop: rgba(36, 38, 44, 0.98); /* Menüs, Popover, Toast, Kontextmenü */
+  --surface-input: #22252b; /* native Select-Felder */
+  --surface-badge-ring: #2a2d33; /* Schloss-Plakette auf Ordnern/Dateien */
+  --track: #3a3d44; /* Schalter aus, Zeitleisten-Punkt inaktiv */
+
+  /* Glas (Karten, Kacheln, Dock, Chat-Leiste) */
+  --glass-bg: rgba(255, 255, 255, 0.07);
+  --glass-line: rgba(255, 255, 255, 0.12);
+  --glass-blur: 24px;
+  --glass-foot: rgba(30, 33, 39, 0.94); /* Chat-Zeile und Register: Inhalt scrollt darunter durch */
+
+  /* weitere Weiß-Transparenzen */
+  --fill-1: rgba(255, 255, 255, 0.03); /* Erledigt-Kasten */
+  --fill-2: rgba(255, 255, 255, 0.05); /* Eingabefelder */
+  --fill-3: rgba(255, 255, 255, 0.06); /* Segment, Chip, Werkzeugknopf */
+  --fill-4: rgba(255, 255, 255, 0.08); /* Rund-Knöpfe, Suche, Frieda-Blase */
+  --fill-5: rgba(255, 255, 255, 0.09); /* sekundärer Button */
+  --fill-6: rgba(255, 255, 255, 0.14); /* Segment aktiv */
+  --line: rgba(255, 255, 255, 0.08); /* Trennlinie zwischen Zeilen */
+  --line-strong: rgba(255, 255, 255, 0.16); /* Rahmen von Eingabe, Chip, Popover */
+  --scrim: rgba(0, 0, 0, 0.5);
+
+  /* ── Text ────────────────────────────────────────────── */
+  --ink: #f2f1ee; /* Haupttext */
+  --ink-body: #dcdad4; /* Fließtext (Mail, Notiz) */
+  --ink-teaser: #c9ccd2;
+  --ink-2: #a9adb5; /* Meta, Kapitälchen-Überschriften, inaktive Tabs */
+  --ink-3: #7c818a; /* Chevrons, Erledigtes, Checkbox-Rand */
+  --ink-4: #4a4e56; /* deaktiviert */
+
+  /* ── Akzent Ocker ────────────────────────────────────── */
+  --accent: #f0b860;
+  --on-accent: #1a1408; /* Text auf Ocker */
+  --accent-deep: #9a6a1e; /* Punkt auf hellem „Heute“ */
+  --accent-tint: rgba(240, 184, 96, 0.08); /* Vorschlagskarte Fläche */
+  --accent-tint-2: rgba(240, 184, 96, 0.12); /* Anhang-Chip */
+  --accent-tint-3: rgba(240, 184, 96, 0.14); /* Zeilen-Symbol-Fläche */
+  --accent-tint-4: rgba(240, 184, 96, 0.16); /* aktives Dock-Element, Vorschaubild */
+  --accent-line: rgba(240, 184, 96, 0.4); /* Rahmen Vorschlagskarte */
+  --accent-glow: drop-shadow(0 0 8px rgba(240, 184, 96, 0.45));
+
+  /* ── Status ──────────────────────────────────────────── */
+  --warn: #f0a35e; /* Fristen, „Wichtig“ */
+  --warn-ink: #f7c9a0; /* Text in Warnkasten */
+  --warn-tint: rgba(240, 163, 94, 0.1);
+  --warn-line: rgba(240, 163, 94, 0.4);
+  --ok: #7fd3a0;
+  --ok-ink: #bfebd0;
+  --ok-tint: rgba(127, 211, 160, 0.16);
+  --ok-line: rgba(127, 211, 160, 0.5);
+  --danger: #e5484d; /* Badge, Aufnahme läuft */
+  --danger-ink: #ff8a80; /* „Aufnahme …“-Text */
+
+  /* ── Inhaltsfarben ───────────────────────────────────── */
+  --paper: #e9e6de; /* Dokument-Vorschau */
+  --paper-line: #c9c4b8;
+  --paper-fold: #bdb7a9;
+  --paper-ink: #22201b; /* Schrift auf Papier (Kündigungsschreiben) */
+  --paper-ink-3: #6e6a61; /* Lücken im Brief */
+  --pdf-red: #d9453f;
+  --folder-back: #c08a3a;
+  --folder-front: #f0b860;
+  --folder-glyph: #8a5e1c;
+  --folder-smart-back: #4f8580;
+  --folder-smart-front: #86c3bc;
+  --folder-smart-glyph: #2c5a55; /* Rechnungen, Steuer */
+  --acc-gmail: #e8735a; /* Postfach-Farbe */
+  --acc-proton: #9b8cff;
+  --news-inland: #3b4a5c;
+  --news-ausland: #3d5a4e;
+  --news-wirtschaft: #5a4a30;
+  --news-wissen: #4a3f60;
+  --news-sport: #5e3f3f;
+  --news-regional: #3f5260;
+
+  /* ── Schrift ─────────────────────────────────────────── */
+  --font: "Manrope", system-ui, sans-serif; /* 400 500 600 700 800, selbst hosten */
+  --fs-h1: calc(26px * var(--text-scale));
+  --fw-h1: 800;
+  --ls-h1: -0.02em; /* Desktop: 30px */
+  --fs-h2: calc(21px * var(--text-scale)); /* Mail-Betreff; Termin/Rezept-Titel 26px */
+  --fs-title-sub: calc(19px * var(--text-scale)); /* lange Titel in der Kopfzeile (.t2) */
+  --fs-row: calc(17px * var(--text-scale)); /* Listenzeilen, Eingaben, Chat */
+  --fs-body: calc(16px * var(--text-scale));
+  --lh-body: 1.55;
+  --fs-small: calc(15px * var(--text-scale));
+  --fs-meta: calc(14px * var(--text-scale));
+  --fs-cap: calc(13px * var(--text-scale));
+  --fw-cap: 700;
+  --ls-cap: 0.06em; /* VERSALIEN */
+  --fs-micro: calc(12px * var(--text-scale)); /* Dock-Beschriftung, Metazeilen in News */
+  --fs-badge: calc(11px * var(--text-scale));
+  --fs-stat: calc(22px * var(--text-scale));
+  --fw-stat: 800; /* Zahl in Home-Kachel */
+
+  /* ── Radien ──────────────────────────────────────────── */
+  --r-xs: 6px; /* Badge „Wichtig“, PDF-Etikett */
+  --r-s: 12px; /* Zeilen-Symbol, Segment-Knopf */
+  --r-m: 14px; /* Suche, Werkzeugknopf, Menüeintrag */
+  --r-tab: 15px;
+  --r-field: 18px; /* Eingabe, Hinzufügen-Knopf, Toast, Hinweis */
+  --r-l: 20px; /* Vorschlagskarte, News-Karte, Dock-Element */
+  --r-tile: 22px; /* Home-Kachel, Menü */
+  --r-card: 24px; /* Glas-Karte */
+  --r-dock: 26px; /* Dock, primärer Button */
+  --r-sheet: 28px; /* Bottom-Sheet oben */
+  --r-chat: 30px; /* Chat-Sheet oben, Chat-Leiste */
+  --r-pill: 999px;
+
+  /* ── Abstände und Maße ───────────────────────────────── */
+  --pad-x: 18px; /* Seitenrand iPhone */
+  --pad-top: 54px; /* Abstand oben (unter Statusleiste) */
+  --gap: 12px; /* zwischen Blöcken */
+  --card-pad: 2px 16px;
+  --row-h: 56px; /* Mindesthöhe Listenzeile */
+  --touch: 44px; /* Mindest-Tippfläche */
+  --btn-h: 52px; /* primärer/sekundärer Button, Eingabe */
+  --foot-h: 176px; /* Chat-Leiste + Dock, Inhalt endet darüber */
+  --foot-pad: 0 12px 26px;
+  --dock-item-h: 60px;
+  --icon-dock: 26px; /* Home in der Mitte: 32px */
+
+  /* Desktop ab 1000 px */
+  --desk-side: 240px; /* Seitenleiste */
+  --desk-chat: 380px; /* Chat-Spalte */
+  --desk-pad: 28px 36px 40px;
+  --desk-col-gap: 24px;
+
+  /* ── Schatten ────────────────────────────────────────── */
+  --shadow-pop: 0 20px 50px rgba(0, 0, 0, 0.5);
+  --shadow-sheet: 0 -20px 50px rgba(0, 0, 0, 0.4);
+  --shadow-toast: 0 12px 30px rgba(0, 0, 0, 0.4);
+  --shadow-thumb: 0 4px 14px rgba(0, 0, 0, 0.35);
+
+  /* ── Bewegung ────────────────────────────────────────── */
+  --dur-swipe: 0.28s; /* Reiterwechsel: 60 px seitlich + Einblenden */
+  --ease-swipe: ease-out;
+  --swipe-dist: 60px;
+  --dur-switch: 0.2s; /* Schalter */
+  --dur-pulse: 1.2s; /* Mikrofon während Aufnahme */
+  --longpress: 500ms; /* Lange drücken = „Mit Frieda besprechen“ */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-swipe: 0s;
+    --dur-pulse: 0s;
+  }
+}
+
+:root[data-schrift="klein"] {
+  --text-scale: 0.9;
+}
+/* iOS vergrößert beim Antippen jedes Eingabefeld unter 16 px: Eingaben bleiben deshalb mindestens so groß */
+:root[data-schrift="klein"] :is(input, textarea, select) {
+  font-size: max(16px, 1em);
+}

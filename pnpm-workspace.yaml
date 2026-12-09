@@ -1,0 +1,7 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+# better-sqlite3 bringt fertige Binärdateien (prebuilds) mit, braucht keinen Build-Schritt.
+allowBuilds:
+  better-sqlite3: false
+  esbuild: true

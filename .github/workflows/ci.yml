@@ -1,0 +1,38 @@
+name: CI
+
+# Läuft bei jedem Pull Request und bei jedem Push auf main: Format/Lint, Typen, Tests, Build.
+# Es werden keine Zugangsdaten gebraucht; alle Tests laufen mit erfundenen Daten und Nachbauten
+# (Chat mit Mock-Modell, Google mit FakeGoogle), nie gegen echte Dienste.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pruefen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      # pnpm-Version kommt aus dem Feld "packageManager" in package.json
+      - uses: pnpm/action-setup@v4
+
+      # Node-Version kommt aus .nvmrc
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm build

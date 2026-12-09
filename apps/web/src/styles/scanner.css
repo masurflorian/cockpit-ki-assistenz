@@ -1,0 +1,369 @@
+/*
+ * Scanner (Vollbild, immer dunkel): aus der alten Oberfläche übernommen (main: apps/web/src/styles.css).
+ * Die alten Variablennamen gelten nur hier und zeigen auf die Nachtglas-Tokens; Kamera-Farben bleiben eigen.
+ */
+.scan-sheet {
+  --cam-bg: #0d0b08;
+  --cam-ink: #f2ead9;
+  --cam-ink-2: rgb(242 234 217 / 0.62);
+  --scan-edge: var(--accent);
+  --scan-focus: 0 0 0 2px var(--cam-bg), 0 0 0 4px var(--cam-ink);
+  --scan-shutter: 76px;
+  --scan-thumb-w: 40px;
+  --scan-thumb-h: 54px;
+  --safe-bottom: min(env(safe-area-inset-bottom), 34px);
+  --font-sans: var(--font);
+  --font-serif: var(--font);
+  --font-mono: var(--font);
+  --bg-raised: var(--surface-pop);
+  --terracotta: var(--danger);
+  --loupe: 96px;
+  --space-page: 20px;
+  --ease-sheet: cubic-bezier(0.2, 0.9, 0.2, 1);
+  --radius-sheet: var(--r-sheet);
+  --radius-tab: var(--r-tab);
+}
+
+/* ---------- Scanner: Vollbild, immer dunkel (eigene Kamera-Farben) ---------- */
+/* absolute statt fixed: in der iOS-App würde fixed bei der Fensterhöhe abgeschnitten (siehe #root) */
+.scan-sheet {
+  position: absolute;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: calc(env(safe-area-inset-top) + 12px) 16px calc(var(--safe-bottom) + 12px);
+  background: var(--cam-bg);
+  color: var(--cam-ink);
+  font-family: var(--font-sans);
+  outline: none;
+}
+.scan-sheet :focus-visible {
+  outline: none;
+  box-shadow: var(--scan-focus);
+}
+.scan-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+}
+.scan-icon {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(242 234 217 / 0.1);
+  font-size: calc(22px * var(--text-scale));
+  line-height: 1;
+  cursor: pointer;
+}
+span.scan-icon {
+  background: none;
+}
+.scan-title,
+.scan-hint {
+  font-family: var(--font-mono);
+  font-size: calc(11px * var(--text-scale));
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cam-ink-2);
+}
+.scan-hint {
+  margin: 0;
+  font-size: calc(9.5px * var(--text-scale));
+  text-align: center;
+}
+.scan-done {
+  min-width: 72px;
+  height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 22px;
+  background: var(--scan-edge);
+  color: var(--cam-bg);
+  font-family: var(--font-mono);
+  font-size: calc(12px * var(--text-scale));
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.scan-stage {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.scan-crop {
+  position: relative;
+  max-width: 100%;
+  max-height: 100%;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.scan-crop-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  -webkit-touch-callout: none;
+}
+.scan-crop-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.scan-crop-shade {
+  fill: rgb(0 0 0 / 0.55);
+}
+.scan-crop-edge {
+  fill: none;
+  stroke: var(--scan-edge);
+  stroke-width: 2.5px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.scan-handle {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  touch-action: none;
+  cursor: grab;
+}
+.scan-handle-dot {
+  position: absolute;
+  inset: 11px;
+  border: 2px solid var(--cam-bg);
+  border-radius: 50%;
+  background: var(--scan-edge);
+  transition: inset 0.15s;
+}
+.scan-handle-active .scan-handle-dot {
+  inset: 7px;
+  box-shadow: 0 0 0 9px rgb(207 156 69 / 0.25);
+}
+.scan-loupe {
+  position: absolute;
+  width: var(--loupe);
+  height: var(--loupe);
+  border: 2px solid var(--scan-edge);
+  border-radius: 50%;
+  background-color: var(--cam-bg);
+  background-repeat: no-repeat;
+  pointer-events: none;
+  box-shadow: 0 6px 18px rgb(0 0 0 / 0.5);
+}
+.scan-loupe::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border: 1.5px solid var(--scan-edge);
+  border-radius: 50%;
+}
+.scan-tools,
+.scan-row,
+.scan-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.scan-btn {
+  min-height: 48px;
+  padding: 0 16px;
+  border: 1px solid rgb(242 234 217 / 0.28);
+  border-radius: 24px;
+  background: none;
+  font-family: var(--font-mono);
+  font-size: calc(12px * var(--text-scale));
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.scan-btn:disabled,
+.scan-done:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.scan-btn-primary {
+  border-color: var(--scan-edge);
+  background: var(--scan-edge);
+  color: var(--cam-bg);
+}
+.scan-btn-danger {
+  border-color: var(--terracotta);
+  color: var(--terracotta);
+}
+.scan-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.scan-seg {
+  display: inline-flex;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 1px solid rgb(242 234 217 / 0.28);
+  border-radius: 18px;
+  overflow: hidden;
+}
+.scan-seg-btn {
+  min-height: 36px;
+  padding: 0 14px;
+  border: 0;
+  background: none;
+  font-family: var(--font-mono);
+  font-size: calc(11px * var(--text-scale));
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cam-ink-2);
+  cursor: pointer;
+}
+.scan-seg-on {
+  background: rgb(242 234 217 / 0.14);
+  color: var(--cam-ink);
+}
+.scan-link {
+  min-height: 36px;
+  border: 0;
+  background: none;
+  font-family: var(--font-mono);
+  font-size: calc(11px * var(--text-scale));
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--scan-edge);
+  cursor: pointer;
+}
+.scan-strip {
+  display: flex;
+  gap: 12px;
+  margin: 0;
+  padding: 4px 2px;
+  overflow-x: auto;
+  list-style: none;
+  -webkit-overflow-scrolling: touch;
+}
+.scan-strip-item {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.scan-thumb {
+  position: relative;
+  width: 52px;
+  height: 70px;
+  padding: 0;
+  border: 1px solid rgb(242 234 217 / 0.2);
+  border-radius: 4px;
+  background: rgb(242 234 217 / 0.06);
+  overflow: hidden;
+  cursor: pointer;
+}
+.scan-strip-active .scan-thumb {
+  border: 2px solid var(--scan-edge);
+}
+.scan-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.scan-thumb-n {
+  position: absolute;
+  right: 3px;
+  bottom: 2px;
+  font-family: var(--font-mono);
+  font-size: calc(10px * var(--text-scale));
+  text-shadow: 0 0 3px var(--cam-bg);
+}
+.scan-thumb-tools {
+  display: flex;
+}
+.scan-mini {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--cam-ink-2);
+  font-size: calc(16px * var(--text-scale));
+  cursor: pointer;
+}
+.scan-mini:disabled {
+  opacity: 0.25;
+}
+.scan-strip-deleted {
+  justify-content: center;
+  width: 78px;
+  height: 100px;
+  font-family: var(--font-mono);
+  font-size: calc(10px * var(--text-scale));
+  text-transform: uppercase;
+}
+.scan-strip-gone {
+  color: var(--cam-ink-2);
+}
+.scan-empty {
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.scan-empty-text {
+  max-width: 300px;
+  margin: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: calc(15px * var(--text-scale));
+  line-height: 1.45;
+  text-align: center;
+  color: var(--cam-ink-2);
+}
+.scan-status p {
+  margin: 0;
+  font-size: calc(13px * var(--text-scale));
+  text-align: center;
+  color: var(--cam-ink-2);
+}
+.scan-status .scan-error {
+  color: var(--terracotta);
+}
+.scan-confirm {
+  padding: 12px 14px;
+  border: 1px solid var(--terracotta);
+  border-radius: var(--radius-tab);
+  text-align: center;
+}
+.scan-confirm p {
+  margin: 0 0 10px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .scan-sheet *,
+  .scan-sheet {
+    transition: none;
+    animation: none;
+  }
+}

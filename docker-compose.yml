@@ -1,0 +1,76 @@
+# Cockpit auf dem Server: App + Ollama (lokale Suche/Embeddings auf der GPU).
+# Starten: docker compose up -d --build        Stoppen: docker compose down
+# Die App ist nur auf dem Server selbst erreichbar (127.0.0.1:3000); von außen kommt
+# ausschließlich `tailscale serve` heran.
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    env_file: ${COCKPIT_ENV_FILE:-.env}
+    environment:
+      NODE_ENV: production
+      OLLAMA_URL: http://ollama:11434
+      STT_URL: http://stt:8000
+    ports:
+      - "127.0.0.1:${COCKPIT_PORT:-3000}:3000"
+    volumes:
+      - ${COCKPIT_DATA_PATH:-./data}:/data
+    depends_on:
+      - ollama
+
+  ollama:
+    image: ollama/ollama:latest
+    restart: unless-stopped
+    environment:
+      # Die GTX 1650 hat nur 4 GB: immer nur ein Modell, nach 5 Minuten Ruhe wieder entladen
+      OLLAMA_MAX_LOADED_MODELS: "1"
+      OLLAMA_KEEP_ALIVE: 5m
+    volumes:
+      - ollama:/root/.ollama
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+
+  # Spracherkennung (Parakeet, Deutsch): lokal auf der CPU, Audio wird nie gespeichert. Das Modell (rund 2,5 GB)
+  # lädt beim ersten Start herunter.
+  stt:
+    build: ./stt
+    restart: unless-stopped
+    volumes:
+      - stt-models:/models
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')",
+        ]
+      interval: 30s
+      timeout: 10s
+      retries: 10
+      start_period: 600s
+
+  # Einmalig: lädt das Embedding-Modell (bge-m3) herunter, falls es fehlt
+  ollama-pull:
+    image: ollama/ollama:latest
+    restart: "no"
+    environment:
+      OLLAMA_HOST: ollama:11434
+    entrypoint: ["sh", "-c", "ollama pull bge-m3"]
+    depends_on:
+      ollama:
+        condition: service_healthy
+
+volumes:
+  ollama:
+  stt-models:

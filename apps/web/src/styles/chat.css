@@ -1,0 +1,421 @@
+/*
+ * Chat und Bausteine, die der Prototyp nicht zeigt (Sprachaufnahme, Prüfen, Karten-Details, Dubletten,
+ * Bezug-Menü). Aus den vorhandenen Bausteinen und Tokens zusammengesetzt (DESIGN.md: nicht frei gestalten).
+ */
+.sheet[hidden],
+.comp[hidden],
+.ib[hidden] {
+  display: none;
+}
+.sheet {
+  box-sizing: border-box;
+}
+/* Tastatur offen (iOS-App): Sheet endet über der Tastatur */
+.sheet-kb {
+  bottom: var(--kb, 0px);
+}
+.sheet-kb .comp {
+  padding-bottom: 8px;
+}
+.msgs-plain {
+  padding: 0;
+}
+.field {
+  resize: none;
+  font-family: inherit;
+  line-height: 1.35;
+  padding: 12px 16px;
+  max-height: 140px;
+}
+.comp .ib:disabled {
+  opacity: 0.45;
+}
+.latest {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+  background: var(--surface-pop);
+  z-index: 2;
+}
+.approve-input {
+  margin: 0;
+  font-family: inherit;
+  font-size: calc(14px * var(--text-scale));
+  white-space: pre-wrap;
+  color: var(--ink-2);
+}
+.stat .done {
+  text-decoration: line-through;
+}
+.fr strong {
+  font-weight: 800;
+}
+/* Antworten: Absätze und Listen (RichText) */
+.fr .rt-p,
+.fr .rt-h {
+  margin: 0;
+}
+.fr .rt-h {
+  font-weight: 800;
+}
+.fr > * + * {
+  margin-top: 8px;
+}
+.fr .rt-list {
+  margin: 0;
+  padding-left: 1.2em;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.me .mechip {
+  margin-bottom: 2px;
+}
+
+/* Karten im Chat (ChatCard und ihre Inhalte) */
+.card-chat-sentence,
+.card-chat-name {
+  margin: 0;
+}
+.card-chat-name {
+  font-weight: 800;
+}
+.card-chat-rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+.card-chat-rows > * {
+  border-bottom: 1px solid var(--line);
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.card-chat-rows > *:last-child {
+  border-bottom: 0;
+}
+.card-chat-more,
+.card-chat-result {
+  font-size: calc(15px * var(--text-scale));
+  color: var(--ink-body);
+}
+.widget-mark {
+  color: var(--warn);
+  font-weight: 700;
+}
+
+/* Ergebnis-Karten (z. B. gefundene Dokumente) */
+.result-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-self: stretch;
+}
+.result-card,
+.doc-card,
+.dup-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: left;
+  border-radius: var(--r-l);
+  padding: 12px 14px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-line);
+  color: var(--ink);
+  font-size: calc(16px * var(--text-scale));
+  cursor: pointer;
+}
+.doc-card,
+.dup-card {
+  margin: 0 12px 8px;
+  cursor: default;
+  gap: 10px;
+}
+/* liegt über dem Chatverlauf: deckend, damit nichts durchscheint */
+.doc-card {
+  background: var(--surface-pop);
+  box-shadow: var(--shadow-toast);
+}
+.doc-card > p {
+  margin: 0;
+}
+.doc-card-head {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.doc-card-head .row-title {
+  overflow-wrap: anywhere;
+}
+.doc-card-actions {
+  gap: 8px;
+}
+.doc-card-actions .btn {
+  flex: 1;
+  min-width: 0;
+  min-height: 42px;
+  padding: 0 6px;
+  font-size: var(--fs-small);
+  white-space: nowrap;
+}
+.row-title {
+  font-weight: 700;
+}
+.label {
+  font-size: calc(12px * var(--text-scale));
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.label-ocker {
+  color: var(--accent);
+}
+.actions {
+  display: flex;
+  gap: 10px;
+}
+
+/* Sprachnachricht: Aufnahme, Warten, Prüfen, Fehler */
+.vc-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 12px;
+  padding: 6px;
+  min-height: 56px;
+  border-radius: var(--r-chat);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-line);
+  margin-bottom: max(30px, env(safe-area-inset-bottom, 0px));
+}
+.vc-bar--review {
+  flex-direction: column;
+  align-items: stretch;
+  border-radius: var(--r-l);
+  padding: 12px;
+}
+.vc-review-head,
+.vc-review-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.vc-review-text {
+  flex: 1;
+  min-width: 0;
+  resize: none;
+  border-radius: var(--r-field);
+  border: 1px solid var(--line-strong);
+  background: var(--fill-2);
+  color: var(--ink);
+  font: inherit;
+  font-size: calc(17px * var(--text-scale));
+  padding: 10px 14px;
+}
+.vc-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 5px;
+  background: var(--danger);
+  margin-left: 8px;
+  animation: pulse var(--dur-pulse) ease-in-out infinite;
+}
+.vc-time {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+.vc-hear,
+.vc-wait {
+  flex: 1;
+  color: var(--ink-2);
+}
+.vc-level {
+  flex: 1;
+  display: flex;
+  gap: 3px;
+  align-items: center;
+}
+.vc-bar--warn .vc-hear {
+  color: var(--warn);
+}
+.vc-x,
+.vc-stop,
+.vc-again,
+.vc-send {
+  min-width: 44px;
+  height: 44px;
+  border-radius: 22px;
+  border: 0;
+  background: var(--fill-4);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  padding: 0 12px;
+  cursor: pointer;
+}
+.vc-stop,
+.vc-send {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.vc-error,
+.vc-notice,
+.vc-hint {
+  margin: 0 12px 8px;
+  font-size: calc(14px * var(--text-scale));
+  color: var(--ink-2);
+}
+.vc-error {
+  border-radius: var(--r-field);
+  padding: 12px 14px;
+  background: var(--warn-tint);
+  border: 1px solid var(--warn-line);
+  color: var(--warn-ink);
+}
+.vc-error-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+.vc-bubble {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.vc-bubble,
+.vc-head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.vc-head {
+  flex-direction: row;
+  align-items: center;
+}
+.vc-mic {
+  width: 12px;
+  height: 12px;
+}
+.vc-uncertain {
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+.vc-word {
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  padding: 0;
+  cursor: pointer;
+}
+.vc-more {
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  font-weight: 800;
+  text-decoration: underline;
+  padding: 0;
+  cursor: pointer;
+}
+.vc-fix {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.vc-fix-input {
+  border-radius: 12px;
+  border: 1px solid rgba(26, 20, 8, 0.3);
+  background: rgba(255, 255, 255, 0.4);
+  font: inherit;
+  padding: 6px 10px;
+}
+.vc-fix-actions {
+  display: flex;
+  gap: 8px;
+}
+.sr-live {
+  position: absolute;
+  left: -9999px;
+}
+
+/* Lange drücken: Bezug an den Chat (Kontextmenü wie im Prototyp) */
+.attach-scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--scrim);
+  border: 0;
+  padding: 0;
+  z-index: 49;
+}
+.attach-menu {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: calc(200px + env(safe-area-inset-bottom, 0px) - 26px);
+  border-radius: var(--r-card);
+  padding: 16px;
+  background: var(--surface-pop);
+  border: 1px solid var(--line-strong);
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 20px 50px var(--scrim);
+}
+.attach-menu-head {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+}
+.attach-menu-title {
+  font-size: calc(18px * var(--text-scale));
+  font-weight: 700;
+}
+
+/* Dubletten-Hinweis nach dem Hochladen: über dem Fuß */
+.dups {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(182px + env(safe-area-inset-bottom, 0px) - 26px);
+  z-index: 44;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Freigaben: jede Gruppe ist ein fieldset; die Überschrift steht in der Zeile, nicht auf dem Rand */
+fieldset.appr {
+  border: 0;
+  border-bottom: 1px solid var(--fill-4);
+  margin: 0;
+  min-width: 0;
+}
+fieldset.appr:last-of-type {
+  border-bottom: 1px solid var(--fill-4);
+}
+fieldset.appr > legend {
+  float: left;
+  width: 100%;
+  padding: 0;
+  margin-bottom: 8px;
+  font-size: calc(16px * var(--text-scale));
+  font-weight: 600;
+}
+fieldset.appr > legend + * {
+  clear: both;
+}
+
+/* Ebene für Sheets (über Chat-Leiste und Dock) */
+#overlays {
+  display: contents;
+}
